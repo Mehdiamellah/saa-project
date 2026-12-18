@@ -47,7 +47,7 @@ La vidéo de démonstration (5 min) et son script sont référencés dans la sec
 | ALB + listener rules + health checks | ALB public multi-AZ, Target Group HTTP `/health`, listener HTTP 80 → redirection 301 HTTPS, listener HTTPS 443 TLS 1.3, `drop_invalid_header_fields` | `terraform/alb.tf` |
 | WAF (OWASP Top 10) | AWS WAF régional associé à l'ALB : `AWSManagedRulesCommonRuleSet`, `AWSManagedRulesKnownBadInputsRuleSet`, `AWSManagedRulesSQLiRuleSet` + logs CloudWatch | `terraform/waf.tf` |
 | CloudFront (cache assets statiques) | Distribution CloudFront + OAC vers bucket S3 privé (chiffrement SSE-S3, versioning, cycle de vie, accès public bloqué) | `terraform/s3-cloudfront.tf` |
-| RDS Multi-AZ | RDS PostgreSQL Multi-AZ, sous-réseaux privés, chiffrement au repos, backups 7 jours, logs PostgreSQL/upgrade, failover automatique | `terraform/rds.tf` |
+| RDS Multi-AZ | RDS PostgreSQL Multi-AZ, sous-réseaux privés, chiffrement au repos, backups automatiques 1 jour (limite du plan AWS Free ; 7 jours en plan Paid), logs PostgreSQL/upgrade, failover automatique | `terraform/rds.tf` |
 | Route 53 + ACM + HTTPS | Certificat ACM validé par DNS, enregistrement Alias A vers l'ALB (`evaluate_target_health = true`), health check HTTPS + alarme | `terraform/acm-route53.tf` |
 | Systems Manager | Agent SSM installé par `user_data`, rôle IAM `AmazonSSMManagedInstanceCore`, sessions via `scripts/ssm-connect.ps1`, aucun port 22 ouvert | `terraform/compute.tf`, `terraform/user_data/app-bootstrap.sh.tpl` |
 | CloudWatch + SNS | Dashboard ALB/ASG/EFS/RDS, alarmes 5XX, unhealthy hosts, latence p90, CPU ASG, CPU RDS, stockage RDS, health check Route 53, notifications SNS e-mail | `terraform/monitoring.tf` |
@@ -308,7 +308,7 @@ chez le registrar) ; tout le reste est automatisé par Terraform.
   une autre AZ, bascule automatique.
 - **Réseau :** sous-réseaux privés uniquement (`publicly_accessible = false`),
   Security Group RDS autorisant le port 5432 **uniquement depuis le SG des instances**.
-- **Sécurité :** chiffrement au repos, sauvegardes automatiques 7 jours, logs PostgreSQL et upgrade
+- **Sécurité :** chiffrement au repos, sauvegardes automatiques 1 jour (limite du plan AWS Free ; 7 jours en plan Paid), logs PostgreSQL et upgrade
   exportés vers CloudWatch Logs.
 - **Secrets :** Terraform génère le mot de passe et le secret JWT, puis crée trois paramètres
   SSM `SecureString` :

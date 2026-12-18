@@ -240,9 +240,9 @@ variable "db_max_allocated_storage" {
 }
 
 variable "db_backup_retention_period" {
-  description = "Rétention des sauvegardes automatiques RDS en jours (0 à 35)."
+  description = "Rétention des sauvegardes automatiques RDS en jours (0 à 35). 1 = maximum du plan AWS Free ; 7+ conseillé en plan Paid."
   type        = number
-  default     = 7
+  default     = 1
 }
 
 variable "db_deletion_protection" {
