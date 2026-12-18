@@ -433,7 +433,7 @@ au démarrage avec le rôle IAM de l'instance, sans aucune valeur sensible dans 
 > Internet via les NAT Gateways (timeouts `apt-get` et agent SSM) car la NACL privée
 > n'autorisait les ports éphémères que depuis `10.0.0.0/16`. Or le retour NAT conserve l'IP
 > source du serveur distant : la règle ingress 140 a été corrigée en `0.0.0.0/0`
-> (commit `54108e5`), puis les instances ont été remplacées.
+> (commit `d32d737`), puis les instances ont été remplacées.
 
 > **Après validation**, l'infrastructure a été détruite (`terraform destroy`) afin d'arrêter la
 > facturation. Le bucket S3 du state (`webapp-ha-tfstate-mehdiamellah`) est conservé, ainsi que
