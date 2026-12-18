@@ -14,7 +14,7 @@ Projet de fin de formation réalisé pour l'obtention du voucher **AWS Certified
 
 ![Diagramme d'architecture](docs/architecture.png)
 
-*Diagramme versionné : [`docs/architecture.png`](docs/architecture.png) — source reproductible : [`docs/generate_architecture.py`](docs/generate_architecture.py).*
+*Diagramme versionné : [`docs/architecture.png`](docs/architecture.png) — **version éditable draw.io : [`docs/architecture.drawio`](docs/architecture.drawio)** (ouvrir sur [app.diagrams.net](https://app.diagrams.net) ou importer dans **Lucidchart** via *New → Import documents*, gratuit ; l'édition d'un document importé nécessite un plan payant) — source reproductible : [`docs/generate_architecture.py`](docs/generate_architecture.py).*
 
 ---
 
@@ -35,8 +35,8 @@ Ce dépôt démontre la capacité à concevoir, sécuriser, déployer et exploit
 - **CloudWatch + SNS** pour les dashboards, alarmes et notifications ;
 - **EFS**, **ECR**, **IAM** et **state Terraform distant S3**.
 
-La vidéo de démonstration (5 min) et son script sont référencés dans la section
-[11. Démonstration vidéo](#11-démonstration-vidéo-5-minutes).
+La vidéo de démonstration est référencée dans la section
+[11. Démonstration vidéo](#11-démonstration-vidéo).
 
 ---
 
@@ -136,8 +136,8 @@ saa-project/
 ├── .gitignore                         # Exclut tfstate, tfvars, logs, clés...
 ├── docs/
 │   ├── architecture.png               # Diagramme d'architecture versionné
-│   ├── generate_architecture.py       # Source du diagramme
-│   └── DEMO-VIDEO.md                  # Storyboard + checklist de la vidéo 5 min
+│   ├── architecture.drawio            # Version éditable draw.io (importable dans Lucidchart)
+│   └── generate_architecture.py       # Source du diagramme PNG
 ├── scripts/
 │   ├── bootstrap-state.ps1            # Création/config du bucket S3 de state
 │   ├── init.ps1 / plan.ps1 / apply.ps1 / destroy.ps1
@@ -449,32 +449,12 @@ au démarrage avec le rôle IAM de l'instance, sans aucune valeur sensible dans 
 
 ---
 
-## 11. Démonstration vidéo (5 minutes)
+## 11. Démonstration vidéo
 
-Le script minuté et la checklist d'enregistrement sont dans
-[`docs/DEMO-VIDEO.md`](docs/DEMO-VIDEO.md).
+> **Lien vidéo :** _à venir — lien à insérer ici après l'enregistrement._
 
-> **Lien vidéo :** _à venir — vidéo à enregistrer après redéploiement de l'infrastructure
-> (YouTube non répertorié, Loom ou Google Drive), puis lien à insérer ici._
-
-> **Organisation prévue :** l'infrastructure ayant été détruite après la validation initiale,
-> elle est recréée avec `terraform apply` (zone Route 53 recréée → reporter les nouveaux
-> serveurs de noms chez Namecheap, pousser les images ECR locales, attendre `healthy=2` et
-> SSM `Online`, exécuter migrations + seed), puis la vidéo est enregistrée en suivant
-> `docs/DEMO-VIDEO.md`, et l'infrastructure est détruite à nouveau.
-
-Plan résumé :
-
-| Temps | Séquence |
-|---|---|
-| 0:00 – 0:30 | Présentation du sujet et de l'objectif SAA-C03 |
-| 0:30 – 1:15 | Lecture du diagramme d'architecture (`docs/architecture.png`) |
-| 1:15 – 2:00 | Terraform : structure, WAF, NACLs, RDS Multi-AZ, ACM/Route 53, state S3, SSM |
-| 2:00 – 2:50 | Démo HTTPS : domaine, redirection, Multi-AZ, requête SQLi bloquée par WAF |
-| 2:50 – 3:35 | ASG : instances sur 2 AZ, scaling/failover, SSM Session Manager |
-| 3:35 – 4:20 | RDS Multi-AZ : console, bascule/health, paramètres SSM SecureString |
-| 4:20 – 4:45 | CloudWatch dashboard, alarmes, SNS |
-| 4:45 – 5:00 | Conclusion et rappel du nettoyage (`terraform destroy`) |
+La vidéo présente l'architecture, le code Terraform et une démonstration live
+de l'application et de l'infrastructure AWS.
 
 ---
 

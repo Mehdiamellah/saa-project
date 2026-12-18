@@ -279,6 +279,11 @@ resource "aws_autoscaling_policy" "requests" {
   autoscaling_group_name = aws_autoscaling_group.app.name
   policy_type            = "TargetTrackingScaling"
 
+  # Le calcul ALBRequestCountPerTarget exige que l'ALB route déjà le trafic
+  # vers le target group (listener actif). Sans cette dépendance, Terraform
+  # crée la politique en parallèle du listener et AWS la refuse (ValidationError).
+  depends_on = [aws_lb_listener.http, aws_lb_listener.https]
+
   target_tracking_configuration {
     predefined_metric_specification {
       predefined_metric_type = "ALBRequestCountPerTarget"

@@ -173,7 +173,7 @@ box(54.0, 17.5, 14.5, 10.3, "RDS PostgreSQL",
     fc=LIGHT_RED, ec=RED, lw=1.5, title_size=8.2, body_size=6.8)
 arrow(40.7, 22.65, 53.8, 22.65, color=RED, lw=1.3, ls="--", style="<->")
 label(47.25, 24.1, "réplication\nsynchrone", size=5.9, color=RED)
-label(47.25, 16.1, "RDS Multi-AZ · sous-réseaux privés · chiffrement · backups 7 j",
+label(47.25, 16.1, "RDS Multi-AZ · sous-réseaux privés · chiffrement · backups 1 j (limite Free)",
       size=6.4, color=RED, weight="bold")
 
 # EFS shared
