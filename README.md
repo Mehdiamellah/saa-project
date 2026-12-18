@@ -360,8 +360,9 @@ au démarrage avec le rôle IAM de l'instance, sans aucune valeur sensible dans 
   associées à l'ALB, journaux WAF dans CloudWatch Logs (rétention 14 jours).
 - **NACLs explicites :**
   - publique : ingress TCP 80/443 depuis `0.0.0.0/0`, retours éphémères 1024–65535 ; egress DNS VPC, 80/443, éphémères ;
-  - privée : ingress TCP 22/80/5432/2049 depuis `10.0.0.0/16`, retours éphémères ; egress DNS VPC,
-    80/443 vers Internet (NAT), 5432/2049 dans le VPC, éphémères.
+  - privée : ingress TCP 22/80/5432/2049 depuis `10.0.0.0/16` et retours éphémères TCP 1024–65535
+    depuis `0.0.0.0/0` (réponses Internet via NAT : l'IP source est celle du serveur distant) ; egress
+    DNS VPC, 80/443 vers Internet (NAT), 5432/2049 dans le VPC, éphémères.
 - **Security Groups :** autorisations par Security Group source, pas de `0.0.0.0/0` sur les
   instances, RDS ou EFS.
 - **Instances privées :** aucune IP publique, pas de port 22 ouvert, IMDSv2 obligatoire,

@@ -27,7 +27,7 @@ locals {
     { rule_number = 110, protocol = "tcp", from_port = 80, to_port = 80, cidr_block = var.vpc_cidr, description = "ALB vers instances applicatives" },
     { rule_number = 120, protocol = "tcp", from_port = 5432, to_port = 5432, cidr_block = var.vpc_cidr, description = "PostgreSQL applicatif et replication RDS" },
     { rule_number = 130, protocol = "tcp", from_port = 2049, to_port = 2049, cidr_block = var.vpc_cidr, description = "NFS vers EFS" },
-    { rule_number = 140, protocol = "tcp", from_port = 1024, to_port = 65535, cidr_block = var.vpc_cidr, description = "Retours ephemeres ALB, NAT, EFS et RDS" },
+    { rule_number = 140, protocol = "tcp", from_port = 1024, to_port = 65535, cidr_block = "0.0.0.0/0", description = "Retours ephemeres Internet via NAT (IP source=serveur), ALB, EFS et RDS" },
   ]
 
   private_nacl_egress = [
