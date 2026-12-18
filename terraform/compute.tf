@@ -250,6 +250,10 @@ resource "aws_autoscaling_group" "app" {
   depends_on = [
     aws_lb_listener.http,
     aws_efs_mount_target.this,
+    # Les instances lisent DATABASE_URL/JWT_SECRET au boot : attendre RDS + SSM + ECR.
+    aws_ssm_parameter.database_url,
+    aws_ssm_parameter.jwt_secret,
+    aws_ecr_repository.app,
   ]
 }
 
