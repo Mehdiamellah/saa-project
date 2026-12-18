@@ -1,0 +1,99 @@
+# -----------------------------------------------------------------------------
+# Exemple de configuration - copier vers terraform.tfvars puis adapter.
+# NE JAMAIS versionner terraform.tfvars (ignoré par .gitignore).
+# Aucun secret ici : le mot de passe RDS, DATABASE_URL et JWT_SECRET sont
+# générés et stockés dans SSM Parameter Store (SecureString).
+# -----------------------------------------------------------------------------
+aws_region   = "us-east-1"
+project_name = "saa-webapp"
+environment  = "dev"
+
+# Réseau
+vpc_cidr             = "10.0.0.0/16"
+az_count             = 2
+public_subnet_cidrs  = ["10.0.1.0/24", "10.0.2.0/24"]
+private_subnet_cidrs = ["10.0.11.0/24", "10.0.12.0/24"]
+
+# Haute disponibilité : un NAT Gateway par AZ (false) ou un seul (true, moins cher)
+single_nat_gateway = false
+
+# Calcul
+instance_type        = "t3.micro"
+asg_min_size         = 2
+asg_desired_capacity = 2
+asg_max_size         = 4
+
+# Accès : SSM Session Manager uniquement par défaut (pas de port 22)
+enable_bastion      = false
+enable_eic_endpoint = false
+admin_cidr          = ""
+key_name            = ""
+
+# Application conteneurisée
+# Laisser les deux images vides => page de démonstration statique, sans conteneur.
+# Les images doivent être taguées sha-<commit> (jamais :latest).
+frontend_image     = ""
+backend_image      = ""
+frontend_host_port = 8080
+backend_env        = {}
+# Exemple :
+# frontend_image = "123456789012.dkr.ecr.us-east-1.amazonaws.com/saa-webapp-dev/frontend:sha-abc1234"
+# backend_image  = "123456789012.dkr.ecr.us-east-1.amazonaws.com/saa-webapp-dev/backend:sha-abc1234"
+
+health_check_path = "/health"
+
+# -----------------------------------------------------------------------------
+# Domaine, Route 53, ACM et HTTPS
+# -----------------------------------------------------------------------------
+# 1. Acheter un domaine (par ex. chez Route 53 Registrar ou un autre registrar).
+# 2. Renseigner domain_name. Si la zone hébergée existe déjà (domaine acheté
+#    chez Route 53), laisser hosted_zone_id vide : elle sera retrouvée par nom.
+#    Si le domaine est un sous-domaine, préciser route53_zone_name = "mondomaine.tld".
+# 3. Pour créer la zone hébergée par Terraform (puis reporter les NS chez le
+#    registrar), mettre create_hosted_zone = true.
+domain_name                  = ""
+hosted_zone_id               = ""
+route53_zone_name            = ""
+create_hosted_zone           = false
+enable_route53_health_check  = true
+# Exemple :
+# domain_name = "app.mondomaine.tld"
+# route53_zone_name = "mondomaine.tld"
+
+# Alternative sans Route 53 : ARN d'un certificat ACM existant en us-east-1
+# certificate_arn = "arn:aws:acm:us-east-1:123456789012:certificate/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+
+# -----------------------------------------------------------------------------
+# RDS PostgreSQL Multi-AZ
+# -----------------------------------------------------------------------------
+db_instance_class          = "db.t3.micro"
+db_engine_version          = "16"
+db_name                    = "appdb"
+db_username                = "appadmin"
+db_port                    = 5432
+db_allocated_storage       = 20
+db_max_allocated_storage   = 100
+db_backup_retention_period = 7
+db_deletion_protection     = false
+db_skip_final_snapshot     = true
+
+# Stockage / CDN
+enable_cloudfront       = true
+cloudfront_price_class  = "PriceClass_100"
+s3_cors_allowed_origins = ["*"]
+s3_force_destroy        = true
+enable_efs_backup       = false
+
+# Observabilité
+alarm_email = "" # ex: "etudiant@example.com" -> abonnement SNS à confirmer par e-mail
+
+# ECR
+enable_ecr = true
+
+# Protection contre la suppression (à activer en prod)
+enable_deletion_protection = false
+
+tags = {
+  Owner = "etudiant"
+  Projet = "SAA-C03"
+}

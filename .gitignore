@@ -1,0 +1,34 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+
+# Variables locales (ne pas committer de secrets)
+*.tfvars
+!*.tfvars.example
+
+# Journaux de commandes (apply/destroy) — volumineux et propres à une exécution
+terraform/*.log
+*.log
+
+# Divers
+.DS_Store
+Thumbs.db
+
+# Secrets / clés
+*.pem
+*.key
+*.ed25519
+.env
+app/**/node_modules/
+app/**/dist/
+app/**/.env
+!app/**/.env.example
+
+# Python
+__pycache__/
+*.pyc
