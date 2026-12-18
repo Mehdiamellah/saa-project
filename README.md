@@ -7,6 +7,11 @@ Projet de fin de formation réalisé pour l'obtention du voucher **AWS Certified
 > **Région :** `us-east-1`  
 > **Infrastructure :** 100 % Terraform (aucune ressource créée à la main, hors achat du nom de domaine)
 
+> **Statut au 18/12/2026 :** infrastructure déployée et validée (`smoke-test` complet OK, preuve
+> [`docs/preuves/smoke-test.txt`](docs/preuves/smoke-test.txt)), puis **détruite** pour maîtriser
+> les coûts. Elle est recréée avec `terraform apply` pour l'enregistrement de la vidéo de
+> démonstration (section 11) puis détruite à nouveau.
+
 ![Diagramme d'architecture](docs/architecture.png)
 
 *Diagramme versionné : [`docs/architecture.png`](docs/architecture.png) — source reproductible : [`docs/generate_architecture.py`](docs/generate_architecture.py).*
@@ -270,6 +275,14 @@ Ce script contrôle sans rien modifier :
 L'achat d'un nom de domaine est une action **manuelle** (paiement + informations de contact
 chez le registrar) ; tout le reste est automatisé par Terraform.
 
+> **Domaine retenu pour ce projet :** `ajit9esser.online`, acheté chez **Namecheap** (option B
+> ci-dessous). La zone hébergée publique est créée par Terraform
+> (`create_hosted_zone = true`) ; les serveurs de noms retournés par
+> `terraform output route53_name_servers` ont été reportés chez Namecheap.
+> Après un `terraform destroy`, la zone Route 53 est supprimée : un nouveau déploiement crée
+> une nouvelle zone avec de nouveaux serveurs de noms, à reporter à nouveau chez le registrar
+> pour que la validation ACM et le HTTPS fonctionnent.
+
 ### Étape 1 — Acheter le domaine
 
 - **Option A (recommandée) :** acheter le domaine chez **Route 53 Registrar** (console AWS →
@@ -401,6 +414,31 @@ au démarrage avec le rôle IAM de l'instance, sans aucune valeur sensible dans 
 | Dashboard CloudWatch | `terraform output cloudwatch_dashboard_url` | Métriques ALB, ASG, EFS, RDS |
 | Alarme SNS | Confirmer l'e-mail d'abonnement SNS | Réception des alertes |
 
+### Résultats obtenus — déploiement du 18/12/2026
+
+| Contrôle | Résultat observé | Preuve |
+|---|---|---|
+| Domaine + DNS | `ajit9esser.online` acheté chez Namecheap, zone Route 53 déléguée et propagée | `terraform output route53_name_servers` |
+| Application HTTPS | `https://ajit9esser.online` → `200` ; redirection HTTP → HTTPS `301` | [`docs/preuves/smoke-test.txt`](docs/preuves/smoke-test.txt) |
+| WAF | Requête SQLi bloquée → `403` | [`docs/preuves/smoke-test.txt`](docs/preuves/smoke-test.txt) |
+| RDS PostgreSQL | Multi-AZ `true`, non public, chiffré au repos, PostgreSQL 16.13 (`us-east-1b`) | [`docs/preuves/smoke-test.txt`](docs/preuves/smoke-test.txt) |
+| NACLs | publique : 2 associations / 10 règles ; privée : 2 associations / 14 règles | [`docs/preuves/smoke-test.txt`](docs/preuves/smoke-test.txt) |
+| SSM Parameter Store | 3 paramètres `SecureString` : `/saa-webapp/dev/database-url`, `db-password`, `jwt-secret` | [`docs/preuves/smoke-test.txt`](docs/preuves/smoke-test.txt) |
+| Auto Scaling Group | 2 instances `InService`, réparties sur `us-east-1a` et `us-east-1b` | [`docs/preuves/smoke-test.txt`](docs/preuves/smoke-test.txt) |
+| Migrations Prisma | 3 migrations appliquées via SSM : `init`, `ajout_mot_de_passe`, `creneau_debut_fin` | [`docs/preuves/prisma-migrate.txt`](docs/preuves/prisma-migrate.txt) |
+| Données de démonstration | Seed exécuté ; `/api/offres-match` renvoie les offres créées | réponse API du 18/12/2026 |
+| Smoke test complet | **`=== Tous les controles sont OK ===`** | [`docs/preuves/smoke-test.txt`](docs/preuves/smoke-test.txt) |
+
+> **Incident résolu pendant le déploiement :** les instances privées n'avaient pas de retour
+> Internet via les NAT Gateways (timeouts `apt-get` et agent SSM) car la NACL privée
+> n'autorisait les ports éphémères que depuis `10.0.0.0/16`. Or le retour NAT conserve l'IP
+> source du serveur distant : la règle ingress 140 a été corrigée en `0.0.0.0/0`
+> (commit `54108e5`), puis les instances ont été remplacées.
+
+> **Après validation**, l'infrastructure a été détruite (`terraform destroy`) afin d'arrêter la
+> facturation. Le bucket S3 du state (`webapp-ha-tfstate-mehdiamellah`) est conservé, ainsi que
+> le dépôt GitHub. La vidéo de démonstration sera enregistrée lors d'un redéploiement dédié.
+
 ### Auto Scaling
 
 - **Target tracking CPU** : cible 60 % de CPU moyenne ASG.
@@ -416,7 +454,14 @@ au démarrage avec le rôle IAM de l'instance, sans aucune valeur sensible dans 
 Le script minuté et la checklist d'enregistrement sont dans
 [`docs/DEMO-VIDEO.md`](docs/DEMO-VIDEO.md).
 
-> **Lien vidéo :** _à compléter après enregistrement (YouTube non répertorié, Loom ou Google Drive)._
+> **Lien vidéo :** _à venir — vidéo à enregistrer après redéploiement de l'infrastructure
+> (YouTube non répertorié, Loom ou Google Drive), puis lien à insérer ici._
+
+> **Organisation prévue :** l'infrastructure ayant été détruite après la validation initiale,
+> elle est recréée avec `terraform apply` (zone Route 53 recréée → reporter les nouveaux
+> serveurs de noms chez Namecheap, pousser les images ECR locales, attendre `healthy=2` et
+> SSM `Online`, exécuter migrations + seed), puis la vidéo est enregistrée en suivant
+> `docs/DEMO-VIDEO.md`, et l'infrastructure est détruite à nouveau.
 
 Plan résumé :
 
@@ -445,7 +490,15 @@ cd C:\Users\thund\Desktop\saa-project
 - `s3_force_destroy = true` et `force_delete = true` sur ECR permettent un destroy complet.
 - Vérifiez ensuite dans la console qu'aucune ressource facturable ne reste (NAT Gateway, RDS, ALB, EIP).
 - Si vous avez créé une zone Route 53 hébergée via Terraform, `destroy` la supprime : conservez
-  éventuellement le domaine enregistré chez le registrar.
+  éventuellement le domaine enregistré chez le registrar. Les serveurs de noms de la zone
+  supprimée restent configurés chez Namecheap jusqu'à ce qu'ils soient remplacés lors d'un
+  redéploiement.
+- Le bucket S3 du state (`webapp-ha-tfstate-mehdiamellah`) n'est pas géré par Terraform : il
+  survit au `destroy` (coût négligeable) et permet un redéploiement ultérieur.
+
+> **Historique :** déployée et validée le 18/12/2026 (`smoke-test` OK), l'infrastructure a été
+> détruite le même jour pour arrêter la facturation. Elle est recréée le temps d'enregistrer la
+> vidéo de démonstration, puis détruite à nouveau.
 
 ---
 
@@ -454,10 +507,11 @@ cd C:\Users\thund\Desktop\saa-project
 | Symptôme | Cause probable | Solution |
 |---|---|---|
 | `terraform init` échoue sur le backend S3 | Bucket absent ou mauvais nom | Lancer `.\scripts\bootstrap-state.ps1` ou corriger `backend.tf` |
-| ACM reste `PENDING_VALIDATION` | Zone Route 53 introuvable ou mauvais NS | Vérifier `route53_zone_name` / `hosted_zone_id`, attendre la propagation DNS |
+| ACM reste `PENDING_VALIDATION` | Zone Route 53 introuvable, mauvais NS ou zone recréée après destroy | Vérifier `route53_zone_name` / `hosted_zone_id`, reporter les nouveaux `terraform output route53_name_servers` chez le registrar, attendre la propagation DNS |
 | `data.aws_route53_zone` introuvable | Domaine sans zone hébergée ou mauvais nom | Créer la zone (`create_hosted_zone = true`) ou fournir `hosted_zone_id` |
 | WAF renvoie 403 sur une requête légitime | Faux positif d'une règle managée | Consulter les logs WAF, ajouter un override ciblé si nécessaire |
 | Instances `unhealthy` | Bootstrap en cours (EFS, Docker, SSM) | Attendre 5–10 min, vérifier `/var/log/user-data.log` via SSM |
+| Instances `unhealthy`, `apt-get` / SSM en timeout vers Internet | NACL privée trop restrictive pour les retours NAT : l'IP source est celle du serveur distant, pas celle du NAT Gateway | Autoriser TCP `1024–65535` depuis `0.0.0.0/0` en ingress de la NACL privée (règle 140), puis remplacer les instances |
 | `ssm start-session` : target not connected | Agent SSM pas encore enregistré ou IAM/NAT | Attendre 2–3 min, vérifier le rôle IAM et les NACLs |
 | RDS inaccessible depuis l'application | SG/NACL ou mot de passe | Vérifier SG RDS (source SG app), NACL privée 5432, paramètre SSM `database-url` |
 | `terraform destroy` bloqué sur RDS | Création/suppression Multi-AZ longue | Attendre la fin de l'opération RDS |
@@ -472,10 +526,10 @@ cd C:\Users\thund\Desktop\saa-project
 - [x] WAF `AWSManagedRulesCommonRuleSet` associé à l'ALB
 - [x] NACLs explicites publiques et privées
 - [x] RDS PostgreSQL Multi-AZ (remplace Neon)
-- [x] Route 53 + ACM + HTTPS (à activer avec un vrai `domain_name` acheté)
+- [x] Route 53 + ACM + HTTPS (domaine `ajit9esser.online`, zone Route 53, ACM validé par DNS, listener HTTPS)
 - [x] State distant S3 (`backend.tf`) et `.gitignore` excluant tfvars/tfstate
 - [x] Secrets en SSM `SecureString`
-- [x] Images ECR taguées `sha-<commit>` documentées
+- [x] Images ECR taguées `sha-<commit>` documentées (déployées : `sha-c9cbc1d` et `sha-c9cbc1d-migrate`)
 - [x] Scripts de test (`smoke-test.ps1`, `test-failover.ps1`, `ssm-connect.ps1`)
-- [ ] Achat du domaine + `domain_name` renseigné + `terraform apply`
-- [ ] Vidéo de 5 min enregistrée et lien ajouté dans la section 11
+- [x] Achat du domaine (`ajit9esser.online` chez Namecheap) + `domain_name` renseigné + `terraform apply` validé le 18/12/2026 (smoke-test OK, puis infra détruite ; redéploiement prévu pour la vidéo)
+- [ ] Vidéo de 5 min enregistrée et lien ajouté dans la section 11 (à faire après redéploiement)
