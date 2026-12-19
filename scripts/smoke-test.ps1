@@ -60,8 +60,8 @@ function Write-Check {
 $script:failures = 0
 
 Write-Host "=== Smoke test SAA-C03 ===" -ForegroundColor Cyan
-$identity = Invoke-AwsJson @("sts", "get-caller-identity")
-Write-Host "Compte AWS : $($identity.Account) / $($identity.Arn)"
+$null = Invoke-AwsJson @("sts", "get-caller-identity")
+Write-Host "Compte AWS : ************ (identite verifiee)"
 
 # -----------------------------------------------------------------------------
 # 1. URL publique / HTTPS

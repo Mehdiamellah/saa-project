@@ -24,8 +24,8 @@ ea9d967d7fcc: Pull complete
 95fe80649018: Pull complete
 575e1c71be4a: Pull complete
 Digest: sha256:0cc7548e2e82709ad0f76f2b4bf7a2d095a41bfc35bd0d86683dd4a0916557d5
-Status: Downloaded newer image for 185926004446.dkr.ecr.us-east-1.amazonaws.com/saa-webapp-dev/backend:sha-c9cbc1d-migrate
-185926004446.dkr.ecr.us-east-1.amazonaws.com/saa-webapp-dev/backend:sha-c9cbc1d-migrate
+Status: Downloaded newer image for <account-id>.dkr.ecr.us-east-1.amazonaws.com/saa-webapp-dev/backend:sha-c9cbc1d-migrate
+<account-id>.dkr.ecr.us-east-1.amazonaws.com/saa-webapp-dev/backend:sha-c9cbc1d-migrate
 Prisma schema loaded from schema.prisma
 Datasource "db": PostgreSQL database "appdb", schema "public" at "saa-webapp-dev-pg.c87os8ycklfu.us-east-1.rds.amazonaws.com:5432"
 

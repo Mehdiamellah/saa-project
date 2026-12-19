@@ -73,6 +73,8 @@ La vidéo de démonstration est référencée dans la section
 
 ## 3. Architecture
 
+> **Diagramme :** rendu [`docs/architecture.png`](docs/architecture.png) · source éditable draw.io [`docs/architecture.drawio`](docs/architecture.drawio) · générateur [`docs/generate_architecture.py`](docs/generate_architecture.py).
+
 ### 3.1 Vue d'ensemble
 
 ```text
@@ -192,7 +194,7 @@ Le backend S3 est déjà configuré dans `terraform/backend.tf` avec une **clé 
 Si le bucket de state n'existe pas encore sur votre compte :
 
 ```powershell
-cd C:\Users\thund\Desktop\saa-project
+cd C:\chemin\vers\saa-project
 .\scripts\bootstrap-state.ps1
 ```
 
@@ -242,7 +244,7 @@ terraform output
 Ou via les scripts fournis :
 
 ```powershell
-cd C:\Users\thund\Desktop\saa-project
+cd C:\chemin\vers\saa-project
 .\scripts\init.ps1
 .\scripts\plan.ps1
 .\scripts\apply.ps1
@@ -429,6 +431,8 @@ au démarrage avec le rôle IAM de l'instance, sans aucune valeur sensible dans 
 | Données de démonstration | Seed exécuté ; `/api/offres-match` renvoie les offres créées | réponse API du 18/12/2026 |
 | Smoke test complet | **`=== Tous les controles sont OK ===`** | [`docs/preuves/smoke-test.txt`](docs/preuves/smoke-test.txt) |
 
+> **Preuves :** les identifiants de compte AWS et d'utilisateur IAM sont masqués dans les extraits versionnés.
+
 > **Incident résolu pendant le déploiement :** les instances privées n'avaient pas de retour
 > Internet via les NAT Gateways (timeouts `apt-get` et agent SSM) car la NACL privée
 > n'autorisait les ports éphémères que depuis `10.0.0.0/16`. Or le retour NAT conserve l'IP
@@ -462,7 +466,7 @@ et une démonstration live de l'application et de l'infrastructure AWS.
 ## 12. Nettoyage
 
 ```powershell
-cd C:\Users\thund\Desktop\saa-project
+cd C:\chemin\vers\saa-project
 .\scripts\destroy.ps1
 ```
 
@@ -503,7 +507,7 @@ cd C:\Users\thund\Desktop\saa-project
 
 - [x] Dépôt GitHub **public** avec le code Terraform
 - [x] README complet orienté Manara (ce fichier)
-- [x] Diagramme d'architecture **PNG versionné** (`docs/architecture.png`)
+- [x] Diagramme d'architecture **PNG versionné** (`docs/architecture.png`) + **source éditable draw.io** (`docs/architecture.drawio`)
 - [x] WAF `AWSManagedRulesCommonRuleSet` associé à l'ALB
 - [x] NACLs explicites publiques et privées
 - [x] RDS PostgreSQL Multi-AZ (remplace Neon)
