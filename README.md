@@ -14,7 +14,7 @@ Projet de fin de formation réalisé pour l'obtention du voucher **AWS Certified
 
 ![Diagramme d'architecture](docs/architecture.png)
 
-*Diagramme versionné : [`docs/architecture.png`](docs/architecture.png) — **version éditable draw.io : [`docs/architecture.drawio`](docs/architecture.drawio)** (ouvrir sur [app.diagrams.net](https://app.diagrams.net) ou importer dans **Lucidchart** via *New → Import documents*, gratuit ; l'édition d'un document importé nécessite un plan payant) — source reproductible : [`docs/generate_architecture.py`](docs/generate_architecture.py).*
+*Diagramme versionné : [`docs/architecture.png`](docs/architecture.png) — **style AWS Architecture Icons officielles** (icônes dans [`docs/icons/aws/`](docs/icons/aws/)), flux numérotés 1 → 8, conteneurs VPC / 2 Availability Zones / sous-réseaux — **version éditable draw.io : [`docs/architecture.drawio`](docs/architecture.drawio)** (ouvrir sur [app.diagrams.net](https://app.diagrams.net) ou importer dans **Lucidchart** via *New → Import documents*, gratuit ; l'édition d'un document importé nécessite un plan payant) — sources reproductibles : [`docs/generate_architecture.py`](docs/generate_architecture.py) (PNG) et [`docs/generate_drawio.py`](docs/generate_drawio.py) (draw.io).*
 
 ---
 
@@ -73,7 +73,7 @@ La vidéo de démonstration est référencée dans la section
 
 ## 3. Architecture
 
-> **Diagramme :** rendu [`docs/architecture.png`](docs/architecture.png) · source éditable draw.io [`docs/architecture.drawio`](docs/architecture.drawio) · générateur [`docs/generate_architecture.py`](docs/generate_architecture.py).
+> **Diagramme :** rendu [`docs/architecture.png`](docs/architecture.png) (icônes AWS officielles, cartes de services, VPC / AZ / sous-réseaux, flux numérotés) · source éditable draw.io [`docs/architecture.drawio`](docs/architecture.drawio) · générateurs [`docs/generate_architecture.py`](docs/generate_architecture.py) et [`docs/generate_drawio.py`](docs/generate_drawio.py).
 
 ### 3.1 Vue d'ensemble
 
@@ -137,9 +137,11 @@ saa-project/
 ├── README.md                          # Ce document (orienté Manara)
 ├── .gitignore                         # Exclut tfstate, tfvars, logs, clés...
 ├── docs/
-│   ├── architecture.png               # Diagramme d'architecture versionné
-│   ├── architecture.drawio            # Version éditable draw.io (importable dans Lucidchart)
-│   └── generate_architecture.py       # Source du diagramme PNG
+│   ├── architecture.png               # Diagramme d'architecture versionné (style AWS, icônes officielles)
+│   ├── architecture.drawio            # Version éditable draw.io (icônes AWS embarquées, importable dans Lucidchart)
+│   ├── generate_architecture.py       # Générateur du diagramme PNG
+│   ├── generate_drawio.py             # Générateur de la source draw.io
+│   └── icons/aws/                     # 17 icônes AWS Architecture Icons (PNG officielles)
 ├── scripts/
 │   ├── bootstrap-state.ps1            # Création/config du bucket S3 de state
 │   ├── init.ps1 / plan.ps1 / apply.ps1 / destroy.ps1
@@ -507,7 +509,7 @@ cd C:\chemin\vers\saa-project
 
 - [x] Dépôt GitHub **public** avec le code Terraform
 - [x] README complet orienté Manara (ce fichier)
-- [x] Diagramme d'architecture **PNG versionné** (`docs/architecture.png`) + **source éditable draw.io** (`docs/architecture.drawio`)
+- [x] Diagramme d'architecture **PNG versionné** (`docs/architecture.png`) + **source éditable draw.io** (`docs/architecture.drawio`), style AWS avec icônes officielles, cartes de services et flux numérotés
 - [x] WAF `AWSManagedRulesCommonRuleSet` associé à l'ALB
 - [x] NACLs explicites publiques et privées
 - [x] RDS PostgreSQL Multi-AZ (remplace Neon)
