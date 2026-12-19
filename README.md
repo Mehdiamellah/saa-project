@@ -7,10 +7,10 @@ Projet de fin de formation réalisé pour l'obtention du voucher **AWS Certified
 > **Région :** `us-east-1`  
 > **Infrastructure :** 100 % Terraform (aucune ressource créée à la main, hors achat du nom de domaine)
 
-> **Statut au 18/12/2026 :** infrastructure déployée et validée (`smoke-test` complet OK, preuve
+> **Statut au 19/12/2026 :** infrastructure déployée et validée (`smoke-test` complet OK, preuve
 > [`docs/preuves/smoke-test.txt`](docs/preuves/smoke-test.txt)), puis **détruite** pour maîtriser
-> les coûts. Elle est recréée avec `terraform apply` pour l'enregistrement de la vidéo de
-> démonstration (section 11) puis détruite à nouveau.
+> les coûts. Elle a été redéployée avec `terraform apply` pour l'enregistrement de la vidéo de
+> démonstration (section 11), puis détruite à nouveau après soumission.
 
 ![Diagramme d'architecture](docs/architecture.png)
 
@@ -437,7 +437,8 @@ au démarrage avec le rôle IAM de l'instance, sans aucune valeur sensible dans 
 
 > **Après validation**, l'infrastructure a été détruite (`terraform destroy`) afin d'arrêter la
 > facturation. Le bucket S3 du state (`webapp-ha-tfstate-mehdiamellah`) est conservé, ainsi que
-> le dépôt GitHub. La vidéo de démonstration sera enregistrée lors d'un redéploiement dédié.
+> le dépôt GitHub. La vidéo de démonstration a été enregistrée après un redéploiement dédié
+> (section 11).
 
 ### Auto Scaling
 
@@ -451,10 +452,10 @@ au démarrage avec le rôle IAM de l'instance, sans aucune valeur sensible dans 
 
 ## 11. Démonstration vidéo
 
-> **Lien vidéo :** _à venir — lien à insérer ici après l'enregistrement._
+> **Lien vidéo :** [YouTube — SAA-C03 – Scalable Web Application with ALB and Auto Scaling](https://youtu.be/d35ZzWDBeYg) *(Non répertorié)*
 
-La vidéo présente l'architecture, le code Terraform et une démonstration live
-de l'application et de l'infrastructure AWS.
+La vidéo (5 min 10 s, en anglais, sans diapositives) présente l'architecture, le code Terraform
+et une démonstration live de l'application et de l'infrastructure AWS.
 
 ---
 
@@ -477,8 +478,8 @@ cd C:\Users\thund\Desktop\saa-project
   survit au `destroy` (coût négligeable) et permet un redéploiement ultérieur.
 
 > **Historique :** déployée et validée le 18/12/2026 (`smoke-test` OK), l'infrastructure a été
-> détruite le même jour pour arrêter la facturation. Elle est recréée le temps d'enregistrer la
-> vidéo de démonstration, puis détruite à nouveau.
+> détruite le même jour pour arrêter la facturation. Elle a été recréée le 19/12/2026 pour
+> enregistrer la vidéo de démonstration, puis détruite à nouveau après soumission.
 
 ---
 
@@ -511,5 +512,5 @@ cd C:\Users\thund\Desktop\saa-project
 - [x] Secrets en SSM `SecureString`
 - [x] Images ECR taguées `sha-<commit>` documentées (déployées : `sha-c9cbc1d` et `sha-c9cbc1d-migrate`)
 - [x] Scripts de test (`smoke-test.ps1`, `test-failover.ps1`, `ssm-connect.ps1`)
-- [x] Achat du domaine (`ajit9esser.online` chez Namecheap) + `domain_name` renseigné + `terraform apply` validé le 18/12/2026 (smoke-test OK, puis infra détruite ; redéploiement prévu pour la vidéo)
-- [ ] Vidéo de 5 min enregistrée et lien ajouté dans la section 11 (à faire après redéploiement)
+- [x] Achat du domaine (`ajit9esser.online` chez Namecheap) + `domain_name` renseigné + `terraform apply` validé le 18/12/2026 (smoke-test OK, puis infra détruite ; redéployée le 19/12/2026 pour l'enregistrement de la vidéo)
+- [x] Vidéo de 5 min enregistrée et lien ajouté dans la section 11 (`https://youtu.be/d35ZzWDBeYg`)
